@@ -1,0 +1,39 @@
+<header class="site-header">
+  <div class="container-brand header-inner">
+    <a class="brand" href="#" aria-label="Farahna">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-mark-gold"></span>
+        <span class="brand-mark-red"></span>
+      </span>
+      <span class="brand-word">{{ lang.t('brand.name') }}</span>
+    </a>
+
+    <nav class="nav-links" [attr.aria-label]="lang.t('nav.mainLabel')">
+      @for (link of links; track link.key) {
+        <a class="nav-link" [class.is-active]="link.active" href="#">{{ lang.t(link.key) }}</a>
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="btn-square"
+        (click)="lang.toggle()"
+        [attr.aria-label]="lang.t('nav.langSwitch')"
+        [attr.lang]="lang.isRtl() ? 'en' : 'ar'">
+        {{ lang.t('nav.langSwitch') }}
+      </button>
+
+      <button
+        type="button"
+        class="btn-square"
+        (click)="theme.toggle()"
+        [attr.aria-label]="theme.theme() === 'dark' ? lang.t('nav.themeToLight') : lang.t('nav.themeToDark')">
+        <i class="fa-solid" [class.fa-moon]="theme.theme() === 'light'" [class.fa-sun]="theme.theme() === 'dark'"></i>
+      </button>
+
+      <button type="button" class="btn-outline-brand nav-cta">{{ lang.t('nav.login') }}</button>
+      <button type="button" class="btn-brand nav-cta">{{ lang.t('nav.signup') }}</button>
+    </div>
+  </div>
+</header>

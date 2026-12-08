@@ -1,0 +1,33 @@
+ده شكل الفولدرات بالظبط زي ما هو في المشروع:
+
+```
+farahna/
+├─ angular.json
+├─ package.json
+├─ README.md
+└─ src/
+   ├─ index.html
+   ├─ main.ts
+   ├─ styles.scss
+   └─ app/
+      ├─ app.ts
+      ├─ app.html
+      ├─ app.config.ts
+      ├─ core/
+      │  ├─ theme.service.ts
+      │  └─ language.service.ts
+      ├─ i18n/
+      │  ├─ ar.ts
+      │  └─ en.ts
+      ├─ shared/
+      │  └─ navbar/
+      │     ├─ navbar.ts
+      │     ├─ navbar.html
+      │     └─ navbar.scss
+      └─ pages/
+         └─ home/
+            ├─ home.ts
+            ├─ home.html
+            └─ home.scss
+```
+

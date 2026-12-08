@@ -1,0 +1,136 @@
+<section class="hero">
+  <div class="container-brand hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title">
+        <span class="hero-line-1">{{ lang.t('hero.title1') }}</span>
+        <span class="hero-line-2">{{ lang.t('hero.title2') }}</span>
+      </h1>
+      <p class="hero-lead">{{ lang.t('hero.lead') }}</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-brand">{{ lang.t('hero.ctaPrimary') }}</button>
+        <button type="button" class="btn-outline-brand">{{ lang.t('hero.ctaSecondary') }}</button>
+      </div>
+    </div>
+
+    <div class="planner">
+      <div class="planner-card">
+        <h2 class="planner-title">{{ lang.t('planner.title') }}</h2>
+        <p class="planner-subtitle">{{ lang.t('planner.subtitle') }}</p>
+
+        <div class="planner-chips">
+          @for (row of chipRows; track $index) {
+            <div class="planner-chip-row">
+              @for (chip of row; track chip.id) {
+                <button
+                  type="button"
+                  class="chip"
+                  [class.is-active]="activeChip() === chip.id"
+                  (click)="activeChip.set(chip.id)">
+                  {{ lang.t(chip.label) }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <label class="planner-label" for="event-date">{{ lang.t('planner.dateLabel') }}</label>
+        <input
+          id="event-date"
+          class="planner-field"
+          type="text"
+          readonly
+          [value]="lang.t('planner.dateValue')">
+
+        <label class="planner-label planner-label--guests" for="guest-count">
+          {{ lang.t('planner.guestsLabel') }}: {{ lang.num(guests()) }}
+        </label>
+        <input
+          id="guest-count"
+          class="planner-range"
+          type="range"
+          min="0"
+          max="500"
+          step="10"
+          [value]="guests()"
+          [style.--fill]="guestFill()"
+          (input)="onGuests($event)">
+
+        <div class="planner-divider" aria-hidden="true"></div>
+
+        <div class="planner-stats">
+          <div class="stat">
+            <span class="stat-label">{{ lang.t('planner.timeLeftLabel') }}</span>
+            <span class="stat-value">{{ lang.t('planner.timeLeftValue') }}</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">{{ lang.t('planner.estimateLabel') }}</span>
+            <span class="stat-value">{{ estimate() }} {{ lang.t('planner.estimateUnit') }}</span>
+          </div>
+        </div>
+
+        <p class="planner-note">{{ lang.t('planner.note') }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container-brand">
+    <h2 class="section-title">{{ lang.t('features.title') }}</h2>
+    <p class="section-lead">{{ lang.t('features.subtitle') }}</p>
+
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <article class="feature">
+          <h3 class="feature-title">
+            <span
+              class="diamond-bullet"
+              [class.is-red]="feature.tone === 'red'"
+              [class.is-gold]="feature.tone === 'gold'"
+              [class.is-teal]="feature.tone === 'teal'"
+              aria-hidden="true"></span>
+            <span>{{ lang.t(feature.title) }}</span>
+          </h3>
+          <p class="feature-desc">{{ lang.t(feature.description) }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="features-actions">
+      <button type="button" class="btn-navy">{{ lang.t('features.cta') }}</button>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="container-brand">
+    <h2 class="steps-title">{{ lang.t('steps.title') }}</h2>
+    <div class="steps-grid">
+      @for (step of steps; track step.title) {
+        <div class="step">
+          <span class="step-number">{{ lang.t(step.number) }}</span>
+          <h3 class="step-title">{{ lang.t(step.title) }}</h3>
+          <p class="step-desc">{{ lang.t(step.description) }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container-brand">
+    <h2 class="cta-title">{{ lang.t('cta.title') }}</h2>
+    <div class="cta-actions">
+      <button type="button" class="btn-brand">{{ lang.t('cta.button') }}</button>
+    </div>
+  </div>
+</section>
+
+<div class="pattern-band" aria-hidden="true"></div>
+
+<footer class="site-footer">
+  <div class="container-brand footer-inner">
+    <span>{{ lang.t('footer.left') }}</span>
+    <span>{{ lang.t('footer.right') }}</span>
+  </div>
+</footer>

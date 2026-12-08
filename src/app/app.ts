@@ -1,12 +1,12 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Navbar } from './shared/navbar/navbar';
+import { Home } from './pages/home/home';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Navbar, Home],
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('farahna');
-}
+export class App {}
